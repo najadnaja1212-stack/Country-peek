@@ -1,11 +1,51 @@
-import { useState } from 'react'
-import reactLogo from '../assets/react.svg'
-import viteLogo from '../assets/vite.svg'
-import heroImg from '../assets/hero.png'
+import { useEffect, useState } from 'react'
+import CountryCard from '../components/CountryCard'
 import './home.css'
 
 export default function Home() {
   const [query, setQuery] = useState('')
+  const [countries, setCountries] = useState([])
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    const trimmedQuery = query.trim()
+
+    if (!trimmedQuery) {
+      setCountries([])
+      setError('')
+      setLoading(false)
+      return
+    }
+
+    setLoading(true)
+    setError('')
+
+    const timer = setTimeout(() => {
+      fetch(`https://restcountries.com/v3.1/name/${encodeURIComponent(trimmedQuery)}`)
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error('No countries found')
+          }
+          return response.json()
+        })
+        .then((data) => {
+          setCountries(data)
+          setError('')
+        })
+        .catch(() => {
+          setCountries([])
+          setError('No countries match your search')
+        })
+        .finally(() => {
+          setLoading(false)
+        })
+    }, 400)
+
+    return () => {
+      clearTimeout(timer)
+    }
+  }, [query])
 
   return (
     <section className="home container">
@@ -14,18 +54,22 @@ export default function Home() {
         <input
           id="search"
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={(event) => setQuery(event.target.value)}
           placeholder="Type a country name"
         />
       </div>
 
-      <div className="hero">
-        <img src={heroImg} className="base" width="170" height="179" alt="" />
-        <img src={reactLogo} className="framework" alt="React logo" />
-        <img src={viteLogo} className="vite" alt="Vite logo" />
-      </div>
+      {loading && <p className="status-message">Loading...</p>}
+      {!loading && error && <p className="status-message status-message--error">{error}</p>}
+      {!loading && !error && query.trim() && countries.length === 0 && (
+        <p className="status-message">No results found.</p>
+      )}
 
-      <p className="hint">Search query: {query || <em>empty</em>}</p>
+      <div className="results-grid">
+        {countries.map((country) => (
+          <CountryCard key={country.cca3} country={country} />
+        ))}
+      </div>
     </section>
   )
 }
