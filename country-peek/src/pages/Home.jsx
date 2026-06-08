@@ -53,16 +53,17 @@ export default function Home() {
         <label htmlFor="search">Search countries</label>
         <input
           id="search"
+          aria-label="Search countries"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Type a country name"
         />
       </div>
 
-      {loading && <p className="status-message">Loading...</p>}
-      {!loading && error && <p className="status-message status-message--error">{error}</p>}
+      {loading && <p className="status-message" role="status">Loading...</p>}
+      {!loading && error && <p className="status-message status-message--error" role="alert">{error}</p>}
       {!loading && !error && query.trim() && countries.length === 0 && (
-        <p className="status-message">No results found.</p>
+        <p className="status-message" role="status">No results found.</p>
       )}
 
       <div className="results-grid">

@@ -1,5 +1,7 @@
-import { useNavigate, useParams } from 'react-router-dom'
+import { useNavigate, useParams, Link } from 'react-router-dom'
 import useCountry from '../hooks/useCountry'
+import { useEffect, useState } from 'react'
+import { isFavourite, toggleFavourite } from '../utils/favorites'
 import './home.css'
 
 export default function CountryPage() {
@@ -9,7 +11,23 @@ export default function CountryPage() {
 
   if (loading) return <section className="container"><p className="status-message">Loading...</p></section>
   if (error) return <section className="container"><p className="status-message status-message--error">{error}</p></section>
-  if (!country) return null
+  if (!country) {
+    return (
+      <section className="container">
+        <h2>Country not found</h2>
+        <p>The country code in the URL may be invalid.</p>
+        <p>
+          <Link to="/">Return to Home</Link>
+        </p>
+      </section>
+    )
+  }
+
+  const [fav, setFav] = useState(false)
+
+  useEffect(() => {
+    setFav(isFavourite(code))
+  }, [code])
 
   const {
     flags,
@@ -30,11 +48,19 @@ export default function CountryPage() {
         .join(', ')
     : 'N/A'
 
+  function handleFavToggle() {
+    toggleFavourite(code)
+    setFav(isFavourite(code))
+  }
+
   return (
     <section className="container country-detail">
-      <button onClick={() => navigate(-1)} style={{ marginBottom: 16 }}>
-        &larr; Back
-      </button>
+      <div style={{ marginBottom: 16, display: 'flex', gap: 8 }}>
+        <button onClick={() => navigate(-1)} style={{}} aria-label="Go back">&larr; Back</button>
+        <button onClick={handleFavToggle} aria-pressed={fav} aria-label={fav ? 'Remove from favourites' : 'Add to favourites'}>
+          {fav ? '★ Favourited' : '☆ Add to favourites'}
+        </button>
+      </div>
 
       <div className="results-grid">
         <div>

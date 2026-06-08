@@ -24,6 +24,10 @@
   outline: none;
   border-color: #444;
 }
+.search-wrap input:focus-visible {
+  outline: 3px solid #9fbce6;
+  outline-offset: 2px;
+}
 .status-message {
   margin: 0 0 16px;
   color: #333;
@@ -60,8 +64,40 @@
   margin: 0;
   font-size: 1.1rem;
 }
+.fav-btn {
+  background: transparent;
+  border: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+.fav-btn:focus-visible {
+  outline: 2px solid #f5c242;
+  outline-offset: 2px;
+}
 .country-card__body p {
   margin: 0;
   color: #444;
   line-height: 1.4;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .container {
+    padding: 12px;
+  }
+  .country-card__flag {
+    height: 120px;
+  }
+  .results-grid {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  .country-card__body h3 {
+    font-size: 1rem;
+  }
+  .country-card__flag {
+    height: 100px;
+  }
 }

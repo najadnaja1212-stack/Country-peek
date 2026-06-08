@@ -6,13 +6,13 @@ export default function Header() {
     <header className="site-header">
       <div className="container">
         <h1 className="brand">CountryPeek</h1>
-        <nav>
+        <nav aria-label="Main navigation">
           <ul className="nav-list">
             <li>
-              <Link to="/">Home</Link>
+              <Link to="/" aria-label="Go to home">Home</Link>
             </li>
             <li>
-              <Link to="/favourites">Favourites</Link>
+              <Link to="/favourites" aria-label="View favourites">Favourites</Link>
             </li>
           </ul>
         </nav>

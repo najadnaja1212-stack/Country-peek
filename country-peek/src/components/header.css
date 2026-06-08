@@ -29,3 +29,19 @@
 .nav-list a:hover {
   text-decoration: underline;
 }
+.nav-list a:focus-visible {
+  outline: 3px solid rgba(255,255,255,0.25);
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .site-header .container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .nav-list {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
